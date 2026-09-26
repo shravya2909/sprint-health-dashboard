@@ -1,0 +1,218 @@
+// Sprint Health Dashboard schema.
+//
+// Hierarchy: organizations -> teams -> sprints -> tickets. Only one org exists
+// today (see server/lib/org.js), but every team hangs off an org so multi-org
+// support is a matter of scoping queries, not a data migration.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SprintType {
+  scrum
+  kanban
+
+  @@map("sprint_type")
+}
+
+enum TicketStatus {
+  done
+  carried_over
+  dropped
+
+  @@map("ticket_status")
+}
+
+enum TicketType {
+  feature
+  bug
+  tech_debt
+  other
+
+  @@map("ticket_type")
+}
+
+// Where a ticket's data came from. CSV rows and synced rows share the same
+// merge key, so re-syncing never duplicates a CSV-imported ticket.
+enum TicketSource {
+  csv
+  linear
+  azure_devops
+
+  @@map("ticket_source")
+}
+
+// External issue trackers a team can sync from. Add a value (and a provider
+// module in server/integrations/providers/) to support another.
+enum IntegrationProvider {
+  linear
+  azure_devops
+
+  @@map("integration_provider")
+}
+
+// pending: API key validated, waiting for the user to pick a remote team.
+// connected: remote team chosen; syncs are allowed.
+enum IntegrationStatus {
+  pending
+  connected
+
+  @@map("integration_status")
+}
+
+// Alert severity. Ordered most to least severe; sorting relies on this order.
+enum AlertSeverity {
+  critical
+  warning
+
+  @@map("alert_severity")
+}
+
+// Whether a sprint met its goal. A null column means "not yet assessed".
+enum GoalStatus {
+  met
+  partially_met
+  not_met
+
+  @@map("goal_status")
+}
+
+model Organization {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  teams     Team[]
+
+  @@map("organizations")
+}
+
+model Team {
+  id                String       @id @default(uuid()) @db.Uuid
+  orgId             String       @map("org_id") @db.Uuid
+  name              String
+  sprintCadenceDays Int          @default(14) @map("sprint_cadence_days")
+  sprintType        SprintType   @default(scrum) @map("sprint_type")
+  createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  organization      Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  sprints           Sprint[]
+  integration       Integration?
+  alerts            Alert[]
+
+  // Import merges on team name within an org. The unique index leads with
+  // org_id, so it also serves "teams in org" lookups.
+  @@unique([orgId, name])
+  @@map("teams")
+}
+
+model Sprint {
+  id                   String      @id @default(uuid()) @db.Uuid
+  teamId               String      @map("team_id") @db.Uuid
+  name                 String
+  startDate            DateTime?   @map("start_date") @db.Date
+  endDate              DateTime?   @map("end_date") @db.Date
+  // Cached AI health summary (replaces the old per-browser localStorage cache).
+  aiSummary            String?     @map("ai_summary")
+  aiSummaryGeneratedAt DateTime?   @map("ai_summary_generated_at") @db.Timestamptz
+  sprintGoal           String?     @map("sprint_goal")
+  goalMet              GoalStatus? @map("goal_met")
+  createdAt            DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  team                 Team        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  tickets              Ticket[]
+
+  // Import merges on sprint name within a team. Leading team_id column makes
+  // this the index for "sprints for team" queries.
+  @@unique([teamId, name])
+  @@map("sprints")
+}
+
+model Ticket {
+  id            String       @id @default(uuid()) @db.Uuid
+  sprintId      String       @map("sprint_id") @db.Uuid
+  // External ID from Jira/Linear (e.g. "PHO-1001"), not our primary key.
+  ticketId      String       @map("ticket_id")
+  storyPoints   Float        @default(0) @map("story_points")
+  status        TicketStatus
+  type          TicketType
+  assignee      String?
+  dateCompleted DateTime?    @map("date_completed") @db.Date
+  source        TicketSource @default(csv)
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  sprint        Sprint       @relation(fields: [sprintId], references: [id], onDelete: Cascade)
+
+  // Merge key: re-importing the same ticket in the same sprint updates it.
+  // The unique index also serves sprint_id lookups (leading column).
+  @@unique([sprintId, ticketId])
+  @@map("tickets")
+}
+
+// One issue-tracker connection per team. Credentials are stored encrypted
+// (AES-256-GCM, see server/integrations/crypto.js) and never leave the server.
+model Integration {
+  id               String              @id @default(uuid()) @db.Uuid
+  teamId           String              @unique @map("team_id") @db.Uuid
+  provider         IntegrationProvider
+  status           IntegrationStatus   @default(pending)
+  // Encrypted provider credentials: JSON such as {"apiKey"} (Linear) or
+  // {"organization","pat"} (Azure DevOps). Older Linear rows hold the bare key.
+  apiKeyEncrypted  String              @map("api_key_encrypted")
+  // Non-secret account the credentials belong to, shown in the UI
+  // (the Azure DevOps organization; null for Linear).
+  externalAccount  String?             @map("external_account")
+  // The provider's team (Linear team id / Azure DevOps project id). Null while pending.
+  externalTeamId   String?             @map("external_team_id")
+  externalTeamName String?             @map("external_team_name")
+  lastSyncedAt     DateTime?           @map("last_synced_at") @db.Timestamptz
+  lastSyncError    String?             @map("last_sync_error")
+  lastSyncStats    Json?               @map("last_sync_stats")
+  createdAt        DateTime            @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime            @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  team             Team                @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@map("integrations")
+}
+
+// A risk trend detected for a team (server/lib/alerts.js). At most one active
+// alert per (team, trend_type): active means not acknowledged and not
+// resolved. Evaluation updates an active alert's numbers in place, resolves it
+// when the trend stops firing, and opens a new one only after the previous one
+// was acknowledged or resolved.
+model Alert {
+  id             String        @id @default(uuid()) @db.Uuid
+  teamId         String        @map("team_id") @db.Uuid
+  // Trend kind from server/lib/trends.js: carryover | bug_ratio | velocity | goal
+  trendType      String        @map("trend_type")
+  severity       AlertSeverity
+  label          String
+  // The data that triggered it: { detail, streak, sprints, window, ... }
+  details        Json
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  acknowledgedAt DateTime?     @map("acknowledged_at") @db.Timestamptz
+  acknowledgedBy String?       @map("acknowledged_by")
+  // Set automatically when the trend is no longer detected.
+  resolvedAt     DateTime?     @map("resolved_at") @db.Timestamptz
+  team           Team          @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@index([teamId, trendType])
+  @@index([acknowledgedAt, resolvedAt, createdAt])
+  @@map("alerts")
+}
+
+// Single, org-wide Slack destination for alert notifications (v1). The
+// Incoming Webhook URL is a secret (anyone holding it can post to the channel),
+// so it's stored encrypted; only a short hint is ever returned by the API.
+model SlackIntegration {
+  id                  String    @id @default(uuid()) @db.Uuid
+  webhookUrlEncrypted String    @map("webhook_url_encrypted")
+  webhookHint         String    @map("webhook_hint")
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  lastDeliveredAt     DateTime? @map("last_delivered_at") @db.Timestamptz
+  lastDeliveryError   String?   @map("last_delivery_error")
+
+  @@map("slack_integrations")
+}

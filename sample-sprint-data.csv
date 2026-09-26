@@ -1,0 +1,96 @@
+Team,Sprint,Issue Key,Story Points,Status,Issue Type,Assignee,Resolved Date
+Phoenix,Sprint 21,PHO-1001,3,Resolved,Story,Yuki Tanaka,2026-01-22
+Phoenix,Sprint 21,PHO-1002,3,Closed,Bug,Priya Nair,2026-01-21
+Phoenix,Sprint 21,PHO-1003,3,Cancelled,Tech Debt,Jordan Lee,
+Phoenix,Sprint 21,PHO-1004,3,Blocked,Bug,Wei Zhang,
+Phoenix,Sprint 21,PHO-1005,3,Carried Over,Task,Devon Clarke,
+Phoenix,Sprint 21,PHO-1006,5,Carried Over,Story,Yuki Tanaka,
+Phoenix,Sprint 21,PHO-1007,5,Done,Story,Tom Fischer,2026-01-25
+Phoenix,Sprint 22,PHO-1008,2,Done,Story,Jordan Lee,2026-02-09
+Phoenix,Sprint 22,PHO-1009,3,Won't Fix,Feature,Priya Nair,
+Phoenix,Sprint 22,PHO-1010,8,Done,Bug,Devon Clarke,2026-02-09
+Phoenix,Sprint 22,PHO-1011,1,Resolved,Feature,,2026-02-02
+Phoenix,Sprint 22,PHO-1012,2,Done,Bug,Priya Nair,2026-02-04
+Phoenix,Sprint 22,PHO-1013,3,Carried Over,Chore,Jordan Lee,
+Phoenix,Sprint 22,PHO-1014,3,Carried Over,Bug,Devon Clarke,
+Phoenix,Sprint 23,PHO-1015,3,Won't Fix,Bug,Aisha Bello,
+Phoenix,Sprint 23,PHO-1016,3,Carried Over,Tech Debt,Aisha Bello,
+Phoenix,Sprint 23,PHO-1017,1,To Do,Epic,Jordan Lee,
+Phoenix,Sprint 23,PHO-1018,1,Done,Story,Yuki Tanaka,2026-02-15
+Phoenix,Sprint 23,PHO-1019,2,Done,Tech Debt,Tom Fischer,2026-02-22
+Phoenix,Sprint 23,PHO-1020,8,Blocked,Feature,Tom Fischer,
+Phoenix,Sprint 23,PHO-1021,1,Done,Task,,2026-02-26
+Phoenix,Sprint 24,PHO-1022,8,Resolved,Bug,Tom Fischer,2026-03-03
+Phoenix,Sprint 24,PHO-1023,1,Closed,Epic,Devon Clarke,2026-03-01
+Phoenix,Sprint 24,PHO-1024,3,Done,Bug,Aisha Bello,2026-03-12
+Phoenix,Sprint 24,PHO-1025,1,Resolved,Feature,Wei Zhang,2026-03-01
+Phoenix,Sprint 24,PHO-1026,2,Done,Bug,Devon Clarke,2026-03-09
+Phoenix,Sprint 24,PHO-1027,2,Blocked,Chore,Jordan Lee,
+Phoenix,Sprint 25,PHO-1028,3,Closed,Chore,Tom Fischer,2026-03-21
+Phoenix,Sprint 25,PHO-1029,5,In Progress (carried),Feature,Wei Zhang,
+Phoenix,Sprint 25,PHO-1030,1,Won't Fix,Tech Debt,Devon Clarke,
+Phoenix,Sprint 25,PHO-1031,1,Blocked,Feature,Wei Zhang,
+Phoenix,Sprint 25,PHO-1032,8,Done,Bug,Wei Zhang,2026-03-20
+Phoenix,Sprint 26,PHO-1033,2,Closed,Tech Debt,Devon Clarke,2026-03-31
+Phoenix,Sprint 26,PHO-1034,3,Won't Fix,Feature,,
+Phoenix,Sprint 26,PHO-1035,1,Carried Over,Bug,Aisha Bello,
+Phoenix,Sprint 26,PHO-1036,2,Closed,Feature,,2026-04-06
+Phoenix,Sprint 26,PHO-1037,3,Closed,Story,Priya Nair,2026-03-30
+Phoenix,Sprint 26,PHO-1038,1,Done,Task,Sam Ortiz,2026-04-03
+Phoenix,Sprint 26,PHO-1039,1,Done,Epic,Tom Fischer,2026-04-01
+Phoenix,Sprint 26,PHO-1040,1,Blocked,Bug,Yuki Tanaka,
+Griffin,Sprint 21,GRI-1041,8,To Do,Story,Yuki Tanaka,
+Griffin,Sprint 21,GRI-1042,1,In Progress (carried),Epic,Wei Zhang,
+Griffin,Sprint 21,GRI-1043,1,Won't Fix,Tech Debt,Tom Fischer,
+Griffin,Sprint 21,GRI-1044,3,Carried Over,Story,Tom Fischer,
+Griffin,Sprint 21,GRI-1045,3,Won't Fix,Task,Wei Zhang,
+Griffin,Sprint 21,GRI-1046,3,Resolved,Epic,Sam Ortiz,2026-01-18
+Griffin,Sprint 21,GRI-1047,2,Done,Story,Sam Ortiz,2026-01-28
+Griffin,Sprint 21,GRI-1048,2,Resolved,Chore,Wei Zhang,2026-01-18
+Griffin,Sprint 22,GRI-1049,2,Cancelled,Chore,,
+Griffin,Sprint 22,GRI-1050,5,To Do,Epic,Maria Gomez,
+Griffin,Sprint 22,GRI-1051,5,Won't Fix,Epic,,
+Griffin,Sprint 22,GRI-1052,2,Carried Over,Chore,Yuki Tanaka,
+Griffin,Sprint 22,GRI-1053,5,In Progress (carried),Epic,Jordan Lee,
+Griffin,Sprint 22,GRI-1054,2,Closed,Epic,Aisha Bello,2026-02-10
+Griffin,Sprint 23,GRI-1055,2,Closed,Epic,Tom Fischer,2026-02-16
+Griffin,Sprint 23,GRI-1056,1,In Progress (carried),Task,Maria Gomez,
+Griffin,Sprint 23,GRI-1057,3,Blocked,Feature,Tom Fischer,
+Griffin,Sprint 23,GRI-1058,3,To Do,Task,Jordan Lee,
+Griffin,Sprint 23,GRI-1059,2,Cancelled,Story,Wei Zhang,
+Griffin,Sprint 23,GRI-1060,5,Cancelled,Epic,Yuki Tanaka,
+Griffin,Sprint 24,GRI-1061,3,Done,Epic,Aisha Bello,2026-03-11
+Griffin,Sprint 24,GRI-1062,3,Closed,Bug,Aisha Bello,2026-03-09
+Griffin,Sprint 24,GRI-1063,3,Resolved,Bug,Aisha Bello,2026-03-03
+Griffin,Sprint 24,GRI-1064,5,Closed,Bug,Jordan Lee,2026-03-12
+Griffin,Sprint 24,GRI-1065,2,Closed,Bug,Maria Gomez,2026-03-02
+Griffin,Sprint 24,GRI-1066,1,Resolved,Story,Tom Fischer,2026-03-12
+Griffin,Sprint 25,GRI-1067,8,Done,Story,Priya Nair,2026-03-17
+Griffin,Sprint 25,GRI-1068,2,Carried Over,Epic,Aisha Bello,
+Griffin,Sprint 25,GRI-1069,1,To Do,Story,Jordan Lee,
+Griffin,Sprint 25,GRI-1070,2,Carried Over,Task,Devon Clarke,
+Griffin,Sprint 25,GRI-1071,3,Blocked,Tech Debt,Devon Clarke,
+Griffin,Sprint 25,GRI-1072,8,Done,Tech Debt,Yuki Tanaka,2026-03-21
+Griffin,Sprint 25,GRI-1073,2,Won't Fix,Epic,Wei Zhang,
+Nebula,Sprint 21,NEB-1074,8,Closed,Tech Debt,Devon Clarke,2026-01-25
+Nebula,Sprint 21,NEB-1075,2,Blocked,Bug,Priya Nair,
+Nebula,Sprint 21,NEB-1076,8,Carried Over,Bug,Maria Gomez,
+Nebula,Sprint 21,NEB-1077,1,Done,Epic,Maria Gomez,2026-01-20
+Nebula,Sprint 21,NEB-1078,2,Carried Over,Task,Yuki Tanaka,
+Nebula,Sprint 22,NEB-1079,3,To Do,Story,Priya Nair,
+Nebula,Sprint 22,NEB-1080,3,In Progress (carried),Chore,Wei Zhang,
+Nebula,Sprint 22,NEB-1081,3,Cancelled,Epic,,
+Nebula,Sprint 22,NEB-1082,3,Carried Over,Bug,Aisha Bello,
+Nebula,Sprint 22,NEB-1083,1,Resolved,Bug,,2026-02-09
+Nebula,Sprint 23,NEB-1084,1,Won't Fix,Story,Jordan Lee,
+Nebula,Sprint 23,NEB-1085,8,Won't Fix,Tech Debt,Sam Ortiz,
+Nebula,Sprint 23,NEB-1086,2,Resolved,Task,Jordan Lee,2026-02-23
+Nebula,Sprint 23,NEB-1087,2,Done,Chore,Sam Ortiz,2026-02-21
+Nebula,Sprint 23,NEB-1088,2,To Do,Story,Yuki Tanaka,
+Nebula,Sprint 23,NEB-1089,1,Blocked,Chore,,
+Nebula,Sprint 24,NEB-1090,5,Won't Fix,Chore,Jordan Lee,
+Nebula,Sprint 24,NEB-1091,2,Closed,Story,Tom Fischer,2026-03-08
+Nebula,Sprint 24,NEB-1092,2,Done,Story,Maria Gomez,2026-03-01
+Nebula,Sprint 24,NEB-1093,1,In Progress (carried),Story,Jordan Lee,
+Nebula,Sprint 24,NEB-1094,3,Resolved,Feature,Sam Ortiz,2026-03-12
+Nebula,Sprint 24,NEB-1095,3,Closed,Bug,Sam Ortiz,2026-03-08
