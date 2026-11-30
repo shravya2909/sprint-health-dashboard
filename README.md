@@ -11,6 +11,8 @@ posted to Slack.
   calculation, alert evaluation, and the Anthropic calls.
 - **Database:** Postgres, accessed through Prisma (`prisma/`).
 
+![Team dashboard: velocity, completion, carryover and trend signals](docs/screenshot.jpg)
+
 ## Features
 
 | Area | What it does | Where |
